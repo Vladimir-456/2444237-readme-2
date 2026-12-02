@@ -1,0 +1,1 @@
+export const ENV_POST_FILE_PATH = 'apps/post/post.env'

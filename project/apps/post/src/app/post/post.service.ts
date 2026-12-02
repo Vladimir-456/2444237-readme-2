@@ -43,18 +43,18 @@ export class PostService {
    return this.postRepository.findByTitle(title)
   }
 
-  public async deletePost(post_id: string, user_id: string) {
-    const post = await this.postRepository.findById(post_id);
+  public async deletePost(postId: string, userId: string) {
+    const post = await this.postRepository.findById(postId);
 
     if (!post) {
       throw new NotFoundException('Post not found');
     }
 
-    if (post.toPOJO().authorId !== user_id) {
+    if (post.toPOJO().authorId !== userId) {
       throw new ForbiddenException('You can only modify your own posts')
     }
 
-    return await this.postRepository.delete(post_id);
+    return await this.postRepository.delete(postId);
   }
 
   async getCountPostByUser (authorId: string) {

@@ -1,0 +1,1 @@
+export const ASSERT_PREFIX = '/media'
